@@ -190,7 +190,7 @@ class FluidicsDriver:
         :return: true when finished, false otherwise
         """
         try:
-            if not self._set_speed(FLUSH_SPEED): return False
+            if not self._set_speed(CLEAR_SPEED): return False
             time.sleep(1)
             if not self._set_direction(Direction.REVERSE): return False
             time.sleep(1)
@@ -324,7 +324,7 @@ class FluidicsDriver:
                     incoming_data = self.fluidics_bridge.readline().decode('utf-8', errors='ignore').strip()
 
                     if incoming_data:
-                        # print(f"\n[FLUIDICS SYSTEM][Arduino]: {incoming_data}")  # Print received message
+                        print(f"\n[FLUIDICS SYSTEM][Arduino]: {incoming_data}")  # Print received message
 
                         # Incoming data analysis
                         if "ACK" in incoming_data:
